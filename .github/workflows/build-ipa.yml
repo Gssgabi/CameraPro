@@ -49,6 +49,7 @@ jobs:
 
       - name: Run automated XCTest suite on iOS Simulator
         run: |
+          set -o pipefail
           SIM_ID=$(xcrun simctl list devices available -j | jq -r '.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | contains("iPhone")) | .udid' | head -n1)
           if [ -z "$SIM_ID" ]; then
             echo "No iPhone simulator found; listing available devices:"

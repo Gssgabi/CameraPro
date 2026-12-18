@@ -280,7 +280,7 @@ public final class HardwareCapabilityProfiler: @unchecked Sendable {
 
         let isIPhone15ProOrNewer = machine.contains("iPhone16") || machine.contains("iPhone17") || machine.contains("iPhone18")
         let isIPhone13ProOrNewer = isIPhone15ProOrNewer || machine.contains("iPhone14,2") || machine.contains("iPhone14,3") || machine.contains("iPhone15,2") || machine.contains("iPhone15,3")
-        let supportsProResHW = !isSim && isIPhone13ProOrNewer && AVAssetWriter(outputURL: URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("probe.mov"), fileType: .mov) != nil
+        let supportsProResHW = !isSim && isIPhone13ProOrNewer && (try? AVAssetWriter(outputURL: URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("probe.mov"), fileType: .mov)) != nil
         let supportsAppleLog2 = anyAppleLog && (machine.contains("iPhone18") || ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26)
         let supportsUSBSSD = isIPhone15ProOrNewer
 
