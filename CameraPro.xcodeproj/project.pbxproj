@@ -1,0 +1,715 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07F380A495C25313C9C46F39 /* CPLUTEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E462477356639FC447164C9B /* CPLUTEngine */; };
+		0C217755D98A4AB3AC8EC323 /* CPAutoMode in Frameworks */ = {isa = PBXBuildFile; productRef = 148F050B35E91E467D6BA70C /* CPAutoMode */; };
+		0D5D2E67D4582C67454DAC68 /* OffcutAndCreativeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 12D991B197A20C2C957E6E03 /* OffcutAndCreativeShaders.metal */; };
+		1C1D50927A046FC1E51A5585 /* CPDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 1BB88E4299FCB6FF18C8D183 /* CPDesignSystem */; };
+		26B1D85824DE5B6E6095F5F4 /* CPCoreModels in Frameworks */ = {isa = PBXBuildFile; productRef = 78A5CF32919EBF90ACE6E215 /* CPCoreModels */; };
+		2AF43DAECEEDEBD6F5ACBC62 /* CPStabilizeAndRestore in Frameworks */ = {isa = PBXBuildFile; productRef = 47DBC1BFD42FD542970D0F1E /* CPStabilizeAndRestore */; };
+		316B6E2F73ACEA2BEF959B84 /* CPLUTEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 37659112CF7C76691695567A /* CPLUTEngine */; };
+		44132944B1AFCC71C29B611E /* MaskAndScopes.metal in Sources */ = {isa = PBXBuildFile; fileRef = AFD71063A38C1ED21DB344C7 /* MaskAndScopes.metal */; };
+		4AB263119D2EEC8330960A52 /* CPStreamingAndRemote in Frameworks */ = {isa = PBXBuildFile; productRef = 9142E78D1370DA50DCF560F3 /* CPStreamingAndRemote */; };
+		54D09AEA04F201D707CB7E5D /* CPMaskEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 95DED4D556D40D8935D42728 /* CPMaskEngine */; };
+		5960B20D8D4AA1CEC92D8794 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D066CC0965F7D9D53612F249 /* CameraView.swift */; };
+		5D6D19978E0B96CB9E8A3576 /* CPCameraCapture in Frameworks */ = {isa = PBXBuildFile; productRef = B971027A1B47370E20EE5418 /* CPCameraCapture */; };
+		60AEB616D013FB3034DB6FB2 /* ColorSpaceAndLog.metal in Sources */ = {isa = PBXBuildFile; fileRef = 27EF294A15652410D14BC860 /* ColorSpaceAndLog.metal */; };
+		63B0FC3B650114E27D0CD5DE /* BatchAndLibraryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F412FBF57E00C89BEF9AAD /* BatchAndLibraryViews.swift */; };
+		6B764B42D14E49AE895C7805 /* CPMetalPipeline in Frameworks */ = {isa = PBXBuildFile; productRef = 80ECB2CFEF8D30977E9A5BCE /* CPMetalPipeline */; };
+		7004EC564B79CD7A2771DE46 /* CPStreamingAndRemote in Frameworks */ = {isa = PBXBuildFile; productRef = 24209481AC5069313D0C9D24 /* CPStreamingAndRemote */; };
+		7373CB52738D7B7AC8C9E9B6 /* CPAudioAndAI in Frameworks */ = {isa = PBXBuildFile; productRef = 34E72B293B5B33CAD18DA01A /* CPAudioAndAI */; };
+		790232D8F6208EEE6783482D /* RootTabShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31AE9C3526D04BDFEF4CFE1 /* RootTabShellView.swift */; };
+		842647AE08C68DBA2DF55C69 /* CinematographicEffects.metal in Sources */ = {isa = PBXBuildFile; fileRef = DFB506BEED55B4F9004E3ED3 /* CinematographicEffects.metal */; };
+		8799D24B046F0AB1568FF2EC /* CPMetalPipeline in Frameworks */ = {isa = PBXBuildFile; productRef = C05BFEC468C93403196B6A46 /* CPMetalPipeline */; };
+		879AC90472A8C247809807FA /* CameraProViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49A6FA78F1190BA31A023355 /* CameraProViewModel.swift */; };
+		884E475FCEC794E62355DE18 /* EditorStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D299B8CC66BBAA1C8AA2C0 /* EditorStudioView.swift */; };
+		8B6E44F83E8833697509BC48 /* CPAutoMode in Frameworks */ = {isa = PBXBuildFile; productRef = F73F7E076995241544639875 /* CPAutoMode */; };
+		8F90153AB7CA86B5754F5BD3 /* CPCameraCapture in Frameworks */ = {isa = PBXBuildFile; productRef = 9921C913D81432B46355B6D7 /* CPCameraCapture */; };
+		90AA74A524F9EA4E7A57B25D /* ToolsAndSideStoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12286206109B0E0AE4E3753F /* ToolsAndSideStoreView.swift */; };
+		9434A19D20AB7C65549FFC9C /* Catalogs in Resources */ = {isa = PBXBuildFile; fileRef = A80D7CDB15FB1176622740AC /* Catalogs */; };
+		99DD601C127791B7A4C2D4AD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A580F49A00E498B52CF484A4 /* Assets.xcassets */; };
+		A04028B7C5EF8821D27D86E1 /* CPMaskEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 37E55A8F9D4CD65CB6478BDE /* CPMaskEngine */; };
+		AB8B54B4B5E8D113A1A5410B /* ColorLab.metal in Sources */ = {isa = PBXBuildFile; fileRef = 279E920FE05D7B94CFB58B5E /* ColorLab.metal */; };
+		B95818520D8ACAD2F6FCF7E3 /* CPColorManagement in Frameworks */ = {isa = PBXBuildFile; productRef = 5D45BD884814A9F289AAF5ED /* CPColorManagement */; };
+		D4F235D92FCD6A619E34CD5C /* LUTPack in Resources */ = {isa = PBXBuildFile; fileRef = 6A6F023BE217BA2B742E222B /* LUTPack */; };
+		D56CE100A65B463286958DE5 /* CameraProApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 403913A41020EA399C5273AB /* CameraProApp.swift */; };
+		D6A25238B0C122AA8C9D0CBF /* CPCoreModels in Frameworks */ = {isa = PBXBuildFile; productRef = 57A138EA26945CE8B73EA508 /* CPCoreModels */; };
+		D760DCDF7AA955EBE3AE5F88 /* CPColorManagement in Frameworks */ = {isa = PBXBuildFile; productRef = 90E0DE8593F7E91266249CDF /* CPColorManagement */; };
+		DBEA2A3F5C0EF78F3E180409 /* CameraProComprehensiveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3035258EE577B72C09A839 /* CameraProComprehensiveTests.swift */; };
+		EA251FBE315E44DB3D2757A8 /* CPStabilizeAndRestore in Frameworks */ = {isa = PBXBuildFile; productRef = 28867B6C1A04925EAAD938BE /* CPStabilizeAndRestore */; };
+		ECEDFCF084278F97F724BC88 /* CPRNNoiseC in Frameworks */ = {isa = PBXBuildFile; productRef = 60865032D25502029B6349BD /* CPRNNoiseC */; };
+		EF19975EF3789AC2447D1697 /* CPAudioAndAI in Frameworks */ = {isa = PBXBuildFile; productRef = 084D8E00AE1FFD04D38DF2E8 /* CPAudioAndAI */; };
+		F38579D09E6CF34B2EF53C41 /* CPEditor in Frameworks */ = {isa = PBXBuildFile; productRef = CAFBC0BA48749803963528BD /* CPEditor */; };
+		F4B7399E3DBF1289AB562F7C /* CPEditor in Frameworks */ = {isa = PBXBuildFile; productRef = D596CB9BBD1E053F8E9969A4 /* CPEditor */; };
+		FAE0A7FC89746AB367E82067 /* RestorationAndStabilize.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6146A9166025EB82D6E80F20 /* RestorationAndStabilize.metal */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F9B18EFF0FAE702E281715D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F280DBFF352EAF3549482D40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A124E71F5031B495064D303A;
+			remoteInfo = CameraPro;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		12286206109B0E0AE4E3753F /* ToolsAndSideStoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsAndSideStoreView.swift; sourceTree = "<group>"; };
+		12D991B197A20C2C957E6E03 /* OffcutAndCreativeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = OffcutAndCreativeShaders.metal; sourceTree = "<group>"; };
+		279E920FE05D7B94CFB58B5E /* ColorLab.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ColorLab.metal; sourceTree = "<group>"; };
+		27EF294A15652410D14BC860 /* ColorSpaceAndLog.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ColorSpaceAndLog.metal; sourceTree = "<group>"; };
+		39FB6A432D1EA24E23777372 /* CameraPro.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CameraPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BC47C630AE9E6035A34D3F6 /* CameraProCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CameraProCore; path = Packages/CameraProCore; sourceTree = SOURCE_ROOT; };
+		403913A41020EA399C5273AB /* CameraProApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProApp.swift; sourceTree = "<group>"; };
+		49A6FA78F1190BA31A023355 /* CameraProViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProViewModel.swift; sourceTree = "<group>"; };
+		59F412FBF57E00C89BEF9AAD /* BatchAndLibraryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchAndLibraryViews.swift; sourceTree = "<group>"; };
+		6146A9166025EB82D6E80F20 /* RestorationAndStabilize.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RestorationAndStabilize.metal; sourceTree = "<group>"; };
+		6A6F023BE217BA2B742E222B /* LUTPack */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LUTPack; path = CameraPro/Resources/LUTPack; sourceTree = SOURCE_ROOT; };
+		A0D299B8CC66BBAA1C8AA2C0 /* EditorStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorStudioView.swift; sourceTree = "<group>"; };
+		A580F49A00E498B52CF484A4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A80D7CDB15FB1176622740AC /* Catalogs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Catalogs; path = CameraPro/Resources/Catalogs; sourceTree = SOURCE_ROOT; };
+		AFD71063A38C1ED21DB344C7 /* MaskAndScopes.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = MaskAndScopes.metal; sourceTree = "<group>"; };
+		C90D60BD3CE0250222AD87F7 /* CameraProTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CameraProTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC3035258EE577B72C09A839 /* CameraProComprehensiveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProComprehensiveTests.swift; sourceTree = "<group>"; };
+		D066CC0965F7D9D53612F249 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
+		DFB506BEED55B4F9004E3ED3 /* CinematographicEffects.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = CinematographicEffects.metal; sourceTree = "<group>"; };
+		E31AE9C3526D04BDFEF4CFE1 /* RootTabShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabShellView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00DDFF21041468E2B11CD809 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D6A25238B0C122AA8C9D0CBF /* CPCoreModels in Frameworks */,
+				B95818520D8ACAD2F6FCF7E3 /* CPColorManagement in Frameworks */,
+				316B6E2F73ACEA2BEF959B84 /* CPLUTEngine in Frameworks */,
+				8799D24B046F0AB1568FF2EC /* CPMetalPipeline in Frameworks */,
+				A04028B7C5EF8821D27D86E1 /* CPMaskEngine in Frameworks */,
+				8B6E44F83E8833697509BC48 /* CPAutoMode in Frameworks */,
+				2AF43DAECEEDEBD6F5ACBC62 /* CPStabilizeAndRestore in Frameworks */,
+				7373CB52738D7B7AC8C9E9B6 /* CPAudioAndAI in Frameworks */,
+				8F90153AB7CA86B5754F5BD3 /* CPCameraCapture in Frameworks */,
+				F38579D09E6CF34B2EF53C41 /* CPEditor in Frameworks */,
+				7004EC564B79CD7A2771DE46 /* CPStreamingAndRemote in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		92BB117C8213A32818B1B816 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ECEDFCF084278F97F724BC88 /* CPRNNoiseC in Frameworks */,
+				26B1D85824DE5B6E6095F5F4 /* CPCoreModels in Frameworks */,
+				D760DCDF7AA955EBE3AE5F88 /* CPColorManagement in Frameworks */,
+				07F380A495C25313C9C46F39 /* CPLUTEngine in Frameworks */,
+				6B764B42D14E49AE895C7805 /* CPMetalPipeline in Frameworks */,
+				54D09AEA04F201D707CB7E5D /* CPMaskEngine in Frameworks */,
+				0C217755D98A4AB3AC8EC323 /* CPAutoMode in Frameworks */,
+				EA251FBE315E44DB3D2757A8 /* CPStabilizeAndRestore in Frameworks */,
+				EF19975EF3789AC2447D1697 /* CPAudioAndAI in Frameworks */,
+				5D6D19978E0B96CB9E8A3576 /* CPCameraCapture in Frameworks */,
+				F4B7399E3DBF1289AB562F7C /* CPEditor in Frameworks */,
+				4AB263119D2EEC8330960A52 /* CPStreamingAndRemote in Frameworks */,
+				1C1D50927A046FC1E51A5585 /* CPDesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2265348C91E34378390D2ECE = {
+			isa = PBXGroup;
+			children = (
+				A80D7CDB15FB1176622740AC /* Catalogs */,
+				6A6F023BE217BA2B742E222B /* LUTPack */,
+				9F0014760D8A8D5F3A277606 /* App */,
+				90239D0BBB7157D5D81E48EB /* CameraPro */,
+				5E793C0F4025E7C4D3874ACA /* CameraProTests */,
+				66B27DBF25F6F67E98CD50B6 /* Packages */,
+				D68610A86F0E8A0A8300A443 /* Shaders */,
+				BF07A3E0CE185112B8D2DA28 /* Views */,
+				3AF681EAE4D6EC44115F09FD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3AF681EAE4D6EC44115F09FD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				39FB6A432D1EA24E23777372 /* CameraPro.app */,
+				C90D60BD3CE0250222AD87F7 /* CameraProTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5E793C0F4025E7C4D3874ACA /* CameraProTests */ = {
+			isa = PBXGroup;
+			children = (
+				CC3035258EE577B72C09A839 /* CameraProComprehensiveTests.swift */,
+			);
+			path = CameraProTests;
+			sourceTree = "<group>";
+		};
+		66B27DBF25F6F67E98CD50B6 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3BC47C630AE9E6035A34D3F6 /* CameraProCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		90239D0BBB7157D5D81E48EB /* CameraPro */ = {
+			isa = PBXGroup;
+			children = (
+				A580F49A00E498B52CF484A4 /* Assets.xcassets */,
+			);
+			path = CameraPro;
+			sourceTree = "<group>";
+		};
+		9F0014760D8A8D5F3A277606 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				403913A41020EA399C5273AB /* CameraProApp.swift */,
+				49A6FA78F1190BA31A023355 /* CameraProViewModel.swift */,
+			);
+			name = App;
+			path = CameraPro/App;
+			sourceTree = "<group>";
+		};
+		BF07A3E0CE185112B8D2DA28 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				59F412FBF57E00C89BEF9AAD /* BatchAndLibraryViews.swift */,
+				D066CC0965F7D9D53612F249 /* CameraView.swift */,
+				A0D299B8CC66BBAA1C8AA2C0 /* EditorStudioView.swift */,
+				E31AE9C3526D04BDFEF4CFE1 /* RootTabShellView.swift */,
+				12286206109B0E0AE4E3753F /* ToolsAndSideStoreView.swift */,
+			);
+			name = Views;
+			path = CameraPro/Views;
+			sourceTree = "<group>";
+		};
+		D68610A86F0E8A0A8300A443 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				DFB506BEED55B4F9004E3ED3 /* CinematographicEffects.metal */,
+				279E920FE05D7B94CFB58B5E /* ColorLab.metal */,
+				27EF294A15652410D14BC860 /* ColorSpaceAndLog.metal */,
+				AFD71063A38C1ED21DB344C7 /* MaskAndScopes.metal */,
+				12D991B197A20C2C957E6E03 /* OffcutAndCreativeShaders.metal */,
+				6146A9166025EB82D6E80F20 /* RestorationAndStabilize.metal */,
+			);
+			name = Shaders;
+			path = CameraPro/Shaders;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0B7917C5469D97EDF41A4973 /* CameraProTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60EBA6806B1944306686EB36 /* Build configuration list for PBXNativeTarget "CameraProTests" */;
+			buildPhases = (
+				D823DF4CFEE1C395F87E8186 /* Sources */,
+				00DDFF21041468E2B11CD809 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				981F84A933F20AD93C9EAC57 /* PBXTargetDependency */,
+			);
+			name = CameraProTests;
+			packageProductDependencies = (
+				57A138EA26945CE8B73EA508 /* CPCoreModels */,
+				5D45BD884814A9F289AAF5ED /* CPColorManagement */,
+				37659112CF7C76691695567A /* CPLUTEngine */,
+				C05BFEC468C93403196B6A46 /* CPMetalPipeline */,
+				37E55A8F9D4CD65CB6478BDE /* CPMaskEngine */,
+				F73F7E076995241544639875 /* CPAutoMode */,
+				47DBC1BFD42FD542970D0F1E /* CPStabilizeAndRestore */,
+				34E72B293B5B33CAD18DA01A /* CPAudioAndAI */,
+				9921C913D81432B46355B6D7 /* CPCameraCapture */,
+				CAFBC0BA48749803963528BD /* CPEditor */,
+				24209481AC5069313D0C9D24 /* CPStreamingAndRemote */,
+			);
+			productName = CameraProTests;
+			productReference = C90D60BD3CE0250222AD87F7 /* CameraProTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A124E71F5031B495064D303A /* CameraPro */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 54C68FBDACB8A61976CEA2F4 /* Build configuration list for PBXNativeTarget "CameraPro" */;
+			buildPhases = (
+				F508E0AFF06318BC0C45D5E1 /* Sources */,
+				563D0AE100705770A1636D08 /* Resources */,
+				92BB117C8213A32818B1B816 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CameraPro;
+			packageProductDependencies = (
+				60865032D25502029B6349BD /* CPRNNoiseC */,
+				78A5CF32919EBF90ACE6E215 /* CPCoreModels */,
+				90E0DE8593F7E91266249CDF /* CPColorManagement */,
+				E462477356639FC447164C9B /* CPLUTEngine */,
+				80ECB2CFEF8D30977E9A5BCE /* CPMetalPipeline */,
+				95DED4D556D40D8935D42728 /* CPMaskEngine */,
+				148F050B35E91E467D6BA70C /* CPAutoMode */,
+				28867B6C1A04925EAAD938BE /* CPStabilizeAndRestore */,
+				084D8E00AE1FFD04D38DF2E8 /* CPAudioAndAI */,
+				B971027A1B47370E20EE5418 /* CPCameraCapture */,
+				D596CB9BBD1E053F8E9969A4 /* CPEditor */,
+				9142E78D1370DA50DCF560F3 /* CPStreamingAndRemote */,
+				1BB88E4299FCB6FF18C8D183 /* CPDesignSystem */,
+			);
+			productName = CameraPro;
+			productReference = 39FB6A432D1EA24E23777372 /* CameraPro.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F280DBFF352EAF3549482D40 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0B7917C5469D97EDF41A4973 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					A124E71F5031B495064D303A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 283A2EF44CE3F331CAEC9664 /* Build configuration list for PBXProject "CameraPro" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2265348C91E34378390D2ECE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E0D4B6D2387792818A1E0923 /* XCLocalSwiftPackageReference "Packages/CameraProCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3AF681EAE4D6EC44115F09FD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A124E71F5031B495064D303A /* CameraPro */,
+				0B7917C5469D97EDF41A4973 /* CameraProTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		563D0AE100705770A1636D08 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99DD601C127791B7A4C2D4AD /* Assets.xcassets in Resources */,
+				9434A19D20AB7C65549FFC9C /* Catalogs in Resources */,
+				D4F235D92FCD6A619E34CD5C /* LUTPack in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D823DF4CFEE1C395F87E8186 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBEA2A3F5C0EF78F3E180409 /* CameraProComprehensiveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F508E0AFF06318BC0C45D5E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63B0FC3B650114E27D0CD5DE /* BatchAndLibraryViews.swift in Sources */,
+				D56CE100A65B463286958DE5 /* CameraProApp.swift in Sources */,
+				879AC90472A8C247809807FA /* CameraProViewModel.swift in Sources */,
+				5960B20D8D4AA1CEC92D8794 /* CameraView.swift in Sources */,
+				842647AE08C68DBA2DF55C69 /* CinematographicEffects.metal in Sources */,
+				AB8B54B4B5E8D113A1A5410B /* ColorLab.metal in Sources */,
+				60AEB616D013FB3034DB6FB2 /* ColorSpaceAndLog.metal in Sources */,
+				884E475FCEC794E62355DE18 /* EditorStudioView.swift in Sources */,
+				44132944B1AFCC71C29B611E /* MaskAndScopes.metal in Sources */,
+				0D5D2E67D4582C67454DAC68 /* OffcutAndCreativeShaders.metal in Sources */,
+				FAE0A7FC89746AB367E82067 /* RestorationAndStabilize.metal in Sources */,
+				790232D8F6208EEE6783482D /* RootTabShellView.swift in Sources */,
+				90AA74A524F9EA4E7A57B25D /* ToolsAndSideStoreView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		981F84A933F20AD93C9EAC57 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A124E71F5031B495064D303A /* CameraPro */;
+			targetProxy = F9B18EFF0FAE702E281715D1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		19F5A18183A40CA7B178D0D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5B1354CC9449F55DB56AA264 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.camerapro.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CameraPro.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CameraPro";
+			};
+			name = Debug;
+		};
+		6436C05DC41FE1BD5695A068 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CameraPro/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.camerapro.ios;
+				PRODUCT_NAME = CameraPro;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		795C9CA094EF4E164195BE70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7DCBFC90C01E3922701BAD65 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CameraPro/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.camerapro.ios;
+				PRODUCT_NAME = CameraPro;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ECE09652F5793B1837B47038 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.camerapro.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CameraPro.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CameraPro";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		283A2EF44CE3F331CAEC9664 /* Build configuration list for PBXProject "CameraPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				795C9CA094EF4E164195BE70 /* Debug */,
+				19F5A18183A40CA7B178D0D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		54C68FBDACB8A61976CEA2F4 /* Build configuration list for PBXNativeTarget "CameraPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7DCBFC90C01E3922701BAD65 /* Debug */,
+				6436C05DC41FE1BD5695A068 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		60EBA6806B1944306686EB36 /* Build configuration list for PBXNativeTarget "CameraProTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B1354CC9449F55DB56AA264 /* Debug */,
+				ECE09652F5793B1837B47038 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		E0D4B6D2387792818A1E0923 /* XCLocalSwiftPackageReference "Packages/CameraProCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CameraProCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		084D8E00AE1FFD04D38DF2E8 /* CPAudioAndAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPAudioAndAI;
+		};
+		148F050B35E91E467D6BA70C /* CPAutoMode */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPAutoMode;
+		};
+		1BB88E4299FCB6FF18C8D183 /* CPDesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPDesignSystem;
+		};
+		24209481AC5069313D0C9D24 /* CPStreamingAndRemote */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPStreamingAndRemote;
+		};
+		28867B6C1A04925EAAD938BE /* CPStabilizeAndRestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPStabilizeAndRestore;
+		};
+		34E72B293B5B33CAD18DA01A /* CPAudioAndAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPAudioAndAI;
+		};
+		37659112CF7C76691695567A /* CPLUTEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPLUTEngine;
+		};
+		37E55A8F9D4CD65CB6478BDE /* CPMaskEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPMaskEngine;
+		};
+		47DBC1BFD42FD542970D0F1E /* CPStabilizeAndRestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPStabilizeAndRestore;
+		};
+		57A138EA26945CE8B73EA508 /* CPCoreModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPCoreModels;
+		};
+		5D45BD884814A9F289AAF5ED /* CPColorManagement */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPColorManagement;
+		};
+		60865032D25502029B6349BD /* CPRNNoiseC */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPRNNoiseC;
+		};
+		78A5CF32919EBF90ACE6E215 /* CPCoreModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPCoreModels;
+		};
+		80ECB2CFEF8D30977E9A5BCE /* CPMetalPipeline */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPMetalPipeline;
+		};
+		90E0DE8593F7E91266249CDF /* CPColorManagement */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPColorManagement;
+		};
+		9142E78D1370DA50DCF560F3 /* CPStreamingAndRemote */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPStreamingAndRemote;
+		};
+		95DED4D556D40D8935D42728 /* CPMaskEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPMaskEngine;
+		};
+		9921C913D81432B46355B6D7 /* CPCameraCapture */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPCameraCapture;
+		};
+		B971027A1B47370E20EE5418 /* CPCameraCapture */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPCameraCapture;
+		};
+		C05BFEC468C93403196B6A46 /* CPMetalPipeline */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPMetalPipeline;
+		};
+		CAFBC0BA48749803963528BD /* CPEditor */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPEditor;
+		};
+		D596CB9BBD1E053F8E9969A4 /* CPEditor */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPEditor;
+		};
+		E462477356639FC447164C9B /* CPLUTEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPLUTEngine;
+		};
+		F73F7E076995241544639875 /* CPAutoMode */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CPAutoMode;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F280DBFF352EAF3549482D40 /* Project object */;
+}

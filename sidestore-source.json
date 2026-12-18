@@ -1,0 +1,32 @@
+{
+  "name": "Câmera Pro — Repositório Oficial",
+  "identifier": "com.camerapro.sidestore.source",
+  "subtitle": "Câmera Profissional Nativa, Log Universal, 1124+ LUTs e Editor Não Destrutivo (GPL-3.0-or-later)",
+  "apps": [
+    {
+      "name": "Câmera Pro",
+      "bundleIdentifier": "com.camerapro.ios",
+      "developerName": "Gssgabi / Comunidade Open Source",
+      "subtitle": "Blackmagic + Rabbit Cam + LogLab + Offcut + Lightroom + Chromasmith + VideoEditorKit",
+      "localizedDescription": "Aplicativo nativo gratuito, offline, sem anúncios ou marcas-d'água, com pipeline Metal 16/32-bit float, Log universal, 1124+ LUTs, 533+ efeitos/shaders, Auto Mode Universal, Auto Stabilize, RNNoise e Editor Studio.",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18T17:04:58Z",
+          "size": 37561276,
+          "downloadURL": "https://github.com/Gssgabi/CameraPro/releases/download/v1.0.0/CameraPro.ipa",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Captura profissional de fotos e vídeos.",
+          "NSMicrophoneUsageDescription": "Captura de áudio 32-bit float, RNNoise e teleprompter.",
+          "NSPhotoLibraryUsageDescription": "Importação e edição não destrutiva de mídias.",
+          "NSMotionUsageDescription": "Estabilização giroscópica e horizonte."
+        }
+      }
+    }
+  ]
+}
