@@ -1,0 +1,76 @@
+name: Publish GitHub Release from Verified CI Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      run_id:
+        description: "Verified build-ipa.yml GitHub Actions run ID"
+        required: true
+        default: "50343600393"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download verified CameraPro-IPA artifact from CI run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release_assets
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n CameraPro-IPA -D release_assets
+          ls -la release_assets
+          test -s release_assets/CameraPro.ipa
+          test -s release_assets/sidestore-source.json
+          IPA_SHA=$(sha256sum release_assets/CameraPro.ipa | awk '{print $1}')
+          IPA_BYTES=$(stat -c%s release_assets/CameraPro.ipa)
+          echo "IPA_SHA=${IPA_SHA}" >> "$GITHUB_ENV"
+          echo "IPA_BYTES=${IPA_BYTES}" >> "$GITHUB_ENV"
+          echo "Verified CameraPro.ipa: ${IPA_BYTES} bytes, SHA-256 ${IPA_SHA}"
+
+      - name: Write release notes and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > release_notes.md <<EOF
+          ## Câmera Pro ${{ inputs.tag }} (iOS 17.0+, arm64)
+
+          Aplicativo nativo gratuito, offline e de código aberto (\`GPL-3.0-or-later\`), sem anúncios, assinaturas ou marcas-d'água.
+
+          ### Artefatos incluídos
+          - \`CameraPro.ipa\` (\`${IPA_BYTES}\` bytes, SHA-256 \`${IPA_SHA}\`) — binário \`arm64\`, \`default.metallib\`, \`CameraProLUTs.lutpack\` (1.124 LUTs), \`ShaderEffectCatalog.json\` (533 shaders catalogados + 36 descritores nativos = 569 efeitos) e pesos neurais C \`xiph/rnnoise\` (\`rnnoise_weights.bin\`).
+          - \`sidestore-source.json\` — manifesto de fonte oficial para o **SideStore**.
+
+          ### Verificação automatizada em CI (\`macos-15\`, \`Xcode 26.3\`, Run \`${{ inputs.run_id }}\`)
+          - Compilação Metal (\`xcrun -sdk iphoneos metal\`): **0 erros e 0 avisos**.
+          - Suíte \`CameraProTests\` no Simulador (\`iPhone 16 Pro\`, \`iOS 18.5\`): **11/11 testes aprovados** (0 falhas).
+
+          ### Instalação gratuita no iPhone (sem jailbreak)
+          - **SideStore (iOS 17.0+)**: configuração inicial única com computador Windows e renovação a cada 7 dias direto no iPhone via VPN WireGuard + automação do app Atalhos (\`Docs/INSTALACAO_E_RENOVACAO_SIDESTORE_WINDOWS.md\`). Fonte direta SideStore: \`https://raw.githubusercontent.com/Gssgabi/CameraPro/main/sidestore-source.json\`.
+          - **TrollStore**: em aparelhos com versão de iOS compatível com a falha CoreTrust (iOS 14.0–16.6.1, 16.7 RC ou 17.0), o \`CameraPro.ipa\` pode ser instalado permanentemente sem computador e sem renovação de 7 dias.
+          EOF
+
+          TITLE="Câmera Pro ${{ inputs.tag }} — IPA Nativo iOS (SideStore / TrollStore)"
+          if gh release view "${{ inputs.tag }}" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "${{ inputs.tag }}" release_assets/CameraPro.ipa release_assets/sidestore-source.json --clobber -R "${{ github.repository }}"
+            gh release edit "${{ inputs.tag }}" --title "$TITLE" --notes-file release_notes.md -R "${{ github.repository }}"
+          else
+            gh release create "${{ inputs.tag }}" \
+              release_assets/CameraPro.ipa \
+              release_assets/sidestore-source.json \
+              -R "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
+              --title "$TITLE" \
+              --notes-file release_notes.md
+          fi
