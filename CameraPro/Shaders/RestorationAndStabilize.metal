@@ -6,7 +6,7 @@ using namespace metal;
 kernel void cpFSREASUKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint dstW = outTex.get_width(), dstH = outTex.get_height();
     if (gid.x >= dstW || gid.y >= dstH) return;
@@ -40,7 +40,7 @@ kernel void cpFSRRCASKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
     constant float &sharpness [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -59,7 +59,7 @@ kernel void cpFSRRCASKernel(
     float3 amp = clamp(min(mn, 2.0f - mx) / max(mx, float3(1e-4f)), 0.0f, 1.0f);
     float k = -clamp(sharpness, 0.0f, 1.0f) * 0.22f;
     float3 wK = amp * k;
-    float3 outRGB = clamp((e + (b + d + f + hS) * wK) / max(1.0f + 4.0f * wK, 1e-4f), 0.0f, 1.0f);
+    float3 outRGB = clamp((e + (b + d + f + hS) * wK) / max(float3(1.0f) + 4.0f * wK, float3(1e-4f)), 0.0f, 1.0f);
     outTex.write(float4(outRGB, 1.0f), gid);
 }
 
@@ -69,7 +69,7 @@ kernel void cpOpticalFlowWarpBlendKernel(
     texture2d<float, access::sample> flowTex [[texture(2)]],
     texture2d<float, access::write> outTex [[texture(3)]],
     constant float &alpha [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -87,7 +87,7 @@ kernel void cpSpatialTemporalDenoiseKernel(
     texture2d<float, access::write> outTex [[texture(2)]],
     constant float &spatialSigma [[buffer(0)]],
     constant float &temporalWeight [[buffer(1)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -120,7 +120,7 @@ kernel void cpStabilizeHomographyRowWarpKernel(
     texture2d<float, access::write> outTex [[texture(1)]],
     constant float3x3 &homographyTop [[buffer(0)]],
     constant float3x3 &homographyBottom [[buffer(1)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -142,7 +142,7 @@ kernel void cpPyramidInpaintBlendKernel(
     texture2d<float, access::sample> srcTex [[texture(0)]],
     texture2d<float, access::sample> maskTex [[texture(1)]],
     texture2d<float, access::write> outTex [[texture(2)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -175,7 +175,7 @@ kernel void cpPyramidInpaintBlendKernel(
 kernel void cpGenerateSyntheticTestChart(
     texture2d<float, access::write> outTex [[texture(0)]],
     constant float &phase [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;

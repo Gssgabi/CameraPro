@@ -24,14 +24,14 @@ inline float3 cpDecodeTransfer(float3 c, int code) {
             float pt = k * (rt - r0) * (rt - r0);
             float3 hi = pow(float3(2.0f), (x - delta) / gamma) - beta;
             float3 lo = sqrt(max(x, float3(0.0f)) / k) + r0;
-            return select(lo, hi, x >= pt);
+            return select(lo, hi, x >= float3(pt));
         }
         case 2: { // CPLog10
             float cut = 0.008f, a = 0.244f, b = 0.012f, cc = 0.598f, d = 7.85f;
             float vcut = a * log10(cut + b) + cc;
             float3 hi = pow(float3(10.0f), (c - cc) / a) - b;
             float3 lo = (c - (vcut - cut * d)) / d;
-            return select(lo, hi, c >= vcut);
+            return select(lo, hi, c >= float3(vcut));
         }
         case 3: { // CPLog8
             float3 n = max((c - 0.08f) / 0.84f, float3(0.0f));
@@ -40,22 +40,22 @@ inline float3 cpDecodeTransfer(float3 c, int code) {
         }
         case 4: { // CPFlat
             float3 v = max((c - 0.045f) / 0.91f, float3(0.0f));
-            return select(pow(max((v + 0.099f) / 1.099f, float3(0.0f)), float3(1.0f / 0.45f)), v / 4.5f, v < 0.081f);
+            return select(pow(max((v + 0.099f) / 1.099f, float3(0.0f)), float3(1.0f / 0.45f)), v / 4.5f, v < float3(0.081f));
         }
         case 5: { // Panasonic V-Log
-            return select(pow(float3(10.0f), (c - 0.598206f) / 0.241514f) - 0.00873f, (c - 0.125f) / 5.6f, c < 0.181f);
+            return select(pow(float3(10.0f), (c - 0.598206f) / 0.241514f) - 0.00873f, (c - 0.125f) / 5.6f, c < float3(0.181f));
         }
         case 6: { // Sony S-Log3
             float cut = 171.2102946929f / 1023.0f;
             float3 hi = pow(float3(10.0f), (c * 1023.0f - 420.0f) / 261.5f) * 0.19f - 0.01f;
             float3 lo = (c * 1023.0f - 95.0f) * 0.01125f / (171.2102946929f - 95.0f);
-            return select(lo, hi, c >= cut);
+            return select(lo, hi, c >= float3(cut));
         }
         case 7: { // HLG (ARIB STD-B67)
             float a = 0.17883277f, b = 1.0f - 4.0f * a, cc = 0.5f - a * log(4.0f * a);
             float3 lo = (c * c) / 3.0f;
             float3 hi = (exp((c - cc) / a) + b) / 12.0f;
-            return select(hi, lo, c <= 0.5f);
+            return select(hi, lo, c <= float3(0.5f));
         }
         case 8: { // PQ ST.2084
             float m1 = 2610.0f / 16384.0f, m2 = 2523.0f / 4096.0f * 128.0f;
@@ -64,14 +64,14 @@ inline float3 cpDecodeTransfer(float3 c, int code) {
             return pow(max(np - c1, float3(0.0f)) / max(c2 - c3 * np, float3(1e-6f)), float3(1.0f / m1)) * 100.0f;
         }
         case 9: { // ACEScct
-            return select(pow(float3(2.0f), c * 17.52f - 9.72f), (c - 0.072905534f) / 10.54023774f, c <= 0.15525114f);
+            return select(pow(float3(2.0f), c * 17.52f - 9.72f), (c - 0.072905534f) / 10.54023774f, c <= float3(0.15525114f));
         }
         case 10: { // Linear ACEScg
             return c;
         }
         default: { // Rec.709 / sRGB
             float3 s = max(c, float3(0.0f));
-            return select(pow(max((s + 0.099f) / 1.099f, float3(0.0f)), float3(1.0f / 0.45f)), s / 4.5f, s < 0.081f);
+            return select(pow(max((s + 0.099f) / 1.099f, float3(0.0f)), float3(1.0f / 0.45f)), s / 4.5f, s < float3(0.081f));
         }
     }
 }
@@ -85,7 +85,7 @@ inline float3 cpEncodeTransfer(float3 l, int code) {
             float3 xc = max(l, float3(r0));
             float3 hi = gamma * log2(xc + beta) + delta;
             float3 lo = k * (xc - r0) * (xc - r0);
-            float3 out = select(lo, hi, xc >= rt);
+            float3 out = select(lo, hi, xc >= float3(rt));
             return code == 1 ? out * 0.985f + 0.008f : out;
         }
         case 2: { // CPLog10
@@ -93,27 +93,27 @@ inline float3 cpEncodeTransfer(float3 l, int code) {
             float vcut = a * log10(cut + b) + cc;
             float3 hi = a * log10(x + b) + cc;
             float3 lo = x * d + (vcut - cut * d);
-            return clamp(select(lo, hi, x >= cut), float3(0.0f), float3(1.0f));
+            return clamp(select(lo, hi, x >= float3(cut)), float3(0.0f), float3(1.0f));
         }
         case 3: { // CPLog8
             return clamp(0.08f + 0.84f * pow(x / (1.0f + 0.18f * x), float3(1.0f / 2.8f)), float3(0.0f), float3(1.0f));
         }
         case 4: { // CPFlat
-            float3 r7 = select(1.099f * pow(x, float3(0.45f)) - 0.099f, 4.5f * x, x < 0.018f);
+            float3 r7 = select(1.099f * pow(x, float3(0.45f)) - 0.099f, 4.5f * x, x < float3(0.018f));
             return clamp(0.045f + 0.91f * r7, float3(0.0f), float3(1.0f));
         }
         case 7: { // HLG
             float a = 0.17883277f, b = 1.0f - 4.0f * a, cc = 0.5f - a * log(4.0f * a);
-            return select(a * log(max(12.0f * x - b, float3(1e-6f))) + cc, sqrt(3.0f * x), x <= (1.0f / 12.0f));
+            return select(a * log(max(12.0f * x - b, float3(1e-6f))) + cc, sqrt(3.0f * x), x <= float3(1.0f / 12.0f));
         }
         case 9: { // ACEScct
-            return select((log2(max(x, float3(1e-6f))) + 9.72f) / 17.52f, 10.54023774f * x + 0.072905534f, x <= 0.0078125f);
+            return select((log2(max(x, float3(1e-6f))) + 9.72f) / 17.52f, 10.54023774f * x + 0.072905534f, x <= float3(0.0078125f));
         }
         case 10: { // Linear ACEScg
             return l;
         }
         default: { // Rec.709
-            return clamp(select(1.099f * pow(x, float3(0.45f)) - 0.099f, 4.5f * x, x < 0.018f), float3(0.0f), float3(1.0f));
+            return clamp(select(1.099f * pow(x, float3(0.45f)) - 0.099f, 4.5f * x, x < float3(0.018f)), float3(0.0f), float3(1.0f));
         }
     }
 }
@@ -133,7 +133,7 @@ kernel void cpDecodeYCbCrBiplanarToLinear(
     texture2d<float, access::sample> cbcrTex [[texture(1)]],
     texture2d<float, access::write> outLinear [[texture(2)]],
     constant int &is10BitHLG [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     if (gid.x >= outLinear.get_width() || gid.y >= outLinear.get_height()) return;
     constexpr sampler uvSamp(coord::normalized, address::clamp_to_edge, filter::linear);
@@ -159,7 +159,7 @@ kernel void cpColorSpaceAndLUTPass(
     texture3d<float, access::sample> lut1 [[texture(3)]],
     texture3d<float, access::sample> lut2 [[texture(4)]],
     constant CPColorSpaceUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     if (gid.x >= outTex.get_width() || gid.y >= outTex.get_height()) return;
     float4 px = inTex.read(gid);

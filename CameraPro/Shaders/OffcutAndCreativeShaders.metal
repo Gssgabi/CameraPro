@@ -29,7 +29,7 @@ kernel void cpOffcutAndCreativeDispatchKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
     constant CPOffcutShaderUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -128,7 +128,7 @@ kernel void cpOffcutAndCreativeDispatchKernel(
             float dots[4];
             for (int c = 0; c < 4; c++) {
                 float ca = cos(angles[c]), sa = sin(angles[c]);
-                float2 rotP = float2(gid.x * ca - gid.y * sa, gid.x * sa + gid.y * ca) / cell;
+                float2 rotP = float2(float(gid.x) * ca - float(gid.y) * sa, float(gid.x) * sa + float(gid.y) * ca) / cell;
                 float2 f = fract(rotP) - 0.5f;
                 dots[c] = smoothstep(0.03f, -0.03f, length(f) - sqrt(vals[c]) * 0.55f);
             }
@@ -195,7 +195,7 @@ kernel void cpOffcutAndCreativeDispatchKernel(
         } else if (mod == 4) {
             // Dithering Bayer 4x4
             float lum = dot(orig.rgb, float3(0.299f, 0.587f, 0.114f));
-            float bayer = fract(sin(dot(float2(gid % 4), float2(12.9898f, 78.233f))) * 43758.5f);
+            float bayer = fract(sin(dot(float2(float(gid.x % 4u), float(gid.y % 4u)), float2(12.9898f, 78.233f))) * 43758.5f);
             outRGB = step(bayer, orig.rgb + (lum - 0.5f) * 0.15f);
         } else if (mod == 5) {
             // Glass Glow / Aurora Caustics

@@ -34,7 +34,7 @@ kernel void cpMaskGenerateCombineKernel(
     texture2d<float, access::read> prevMask [[texture(1)]],
     texture2d<float, access::write> outMask [[texture(2)]],
     constant CPMaskParamsUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outMask.get_width(), h = outMask.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -83,7 +83,7 @@ kernel void cpMaskCompositeApplyKernel(
     texture2d<float, access::read> gradedTex [[texture(1)]],
     texture2d<float, access::sample> maskTex [[texture(2)]],
     texture2d<float, access::write> outTex [[texture(3)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -101,7 +101,7 @@ kernel void cpAnalyzeScopesCompute(
     device atomic_uint *paradeBins [[buffer(1)]],     // 3 x 256 x 128 RGB bins
     device atomic_uint *vectorscopeBins [[buffer(2)]],// 128 x 128 CbCr bins
     device atomic_uint *histBins [[buffer(3)]],       // 4 x 256 (R,G,B,Luma)
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = inTex.get_width(), h = inTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -113,10 +113,10 @@ kernel void cpAnalyzeScopesCompute(
     uint binB = min(uint(rgb.b * 255.0f), 255u);
     uint binL = min(uint(luma * 255.0f), 255u);
 
-    atomic_fetch_add_explicit(&histBins[0 * 256u + binR], 1u, memory_order_relaxed);
-    atomic_fetch_add_explicit(&histBins[1 * 256u + binG], 1u, memory_order_relaxed);
-    atomic_fetch_add_explicit(&histBins[2 * 256u + binB], 1u, memory_order_relaxed);
-    atomic_fetch_add_explicit(&histBins[3 * 256u + binL], 1u, memory_order_relaxed);
+    atomic_fetch_add_explicit(&histBins[0u * 256u + binR], 1u, memory_order_relaxed);
+    atomic_fetch_add_explicit(&histBins[1u * 256u + binG], 1u, memory_order_relaxed);
+    atomic_fetch_add_explicit(&histBins[2u * 256u + binB], 1u, memory_order_relaxed);
+    atomic_fetch_add_explicit(&histBins[3u * 256u + binL], 1u, memory_order_relaxed);
 
     uint wx = min((gid.x * 256u) / max(w, 1u), 255u);
     uint wy = min(uint(luma * 127.0f), 127u);
@@ -140,7 +140,7 @@ kernel void cpMonitoringOverlaysKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
     constant CPScopeOverlayUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -177,7 +177,7 @@ kernel void cpMonitoringOverlaysKernel(
     }
 
     if (u.clippingWarningEnabled != 0 && (rgb.r > 0.995f || rgb.g > 0.995f || rgb.b > 0.995f)) {
-        if ((gid.x / 4 + gid.y / 4) % 2 == 0) rgb = float3(1.0f, 0.0f, 0.0f);
+        if (((gid.x / 4u + gid.y / 4u) % 2u) == 0u) rgb = float3(1.0f, 0.0f, 0.0f);
     }
 
     if (u.gamutWarningEnabled != 0 && (rgb.r < -0.001f || rgb.g < -0.001f || rgb.b < -0.001f || max(rgb.r, max(rgb.g, rgb.b)) > 1.005f)) {

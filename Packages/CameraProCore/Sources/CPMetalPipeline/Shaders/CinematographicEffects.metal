@@ -63,7 +63,7 @@ kernel void cpPhysicalHalationKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
     constant CPCineHalationUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -109,7 +109,7 @@ kernel void cpCinematographicEffectsKernel(
     texture2d<float, access::sample> inTex [[texture(0)]],
     texture2d<float, access::write> outTex [[texture(1)]],
     constant CPCineFilmUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
@@ -204,7 +204,7 @@ kernel void cpCinematographicEffectsKernel(
         rgb = mix(rgb, float3(0.95f), speck * 0.55f);
     }
     if (u.filmScratches > 0.001f) {
-        float sx = abs(weaveUV.x - fract(cpHash12(float2(float(u.frameIndex / 3), 2.0f))));
+        float sx = abs(weaveUV.x - fract(cpHash12(float2(float(u.frameIndex / 3u), 2.0f))));
         float line = smoothstep(0.002f, 0.0f, sx) * step(0.45f, cpNoise2(weaveUV * 25.0f));
         rgb = mix(rgb, float3(0.88f), line * u.filmScratches * 0.65f);
     }
@@ -225,7 +225,7 @@ kernel void cpCinematographicEffectsKernel(
     // Grão orgânico com resposta por luminância e variação temporal
     if (u.grainIntensity > 0.001f) {
         float scale = max(u.grainSize, 0.35f);
-        float2 gCoord = floor(float2(gid) / scale) + float2(float(u.frameIndex % 1024) * 13.7f);
+        float2 gCoord = floor(float2(gid) / scale) + float2(float(u.frameIndex % 1024u) * 13.7f);
         float nL = (cpHash12(gCoord) + cpHash12(gCoord * 1.37f + 7.1f)) - 1.0f;
         float nR = cpHash12(gCoord + 19.3f) - 0.5f;
         float nB = cpHash12(gCoord + 43.1f) - 0.5f;
@@ -243,7 +243,7 @@ kernel void cpLightTrailsAccumulateKernel(
     texture2d<float, access::read> prevAccum [[texture(1)]],
     texture2d<float, access::write> outAccum [[texture(2)]],
     constant float &decay [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     if (gid.x >= outAccum.get_width() || gid.y >= outAccum.get_height()) return;
     float4 cur = currentFrame.read(gid);

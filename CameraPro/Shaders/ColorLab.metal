@@ -63,7 +63,7 @@ kernel void cpColorLabGradeKernel(
     texture2d<float, access::write> outTex [[texture(1)]],
     texture2d<float, access::sample> curvesLUT [[texture(2)]],
     constant CPColorLabUniforms &u [[buffer(0)]],
-    uint2 gid [[thread_position_global]]
+    uint2 gid [[thread_position_in_grid]]
 ) {
     uint w = outTex.get_width(), h = outTex.get_height();
     if (gid.x >= w || gid.y >= h) return;
