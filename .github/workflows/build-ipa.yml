@@ -1,0 +1,166 @@
+name: Build, Test & Package SideStore IPA
+
+on:
+  push:
+    branches: [main, 'feat/**', 'release/**']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          LATEST=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen and generate CameraPro.xcodeproj
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+          xcodebuild -list -project CameraPro.xcodeproj
+
+      - name: Verify Metal shaders compile cleanly with xcrun metal
+        run: |
+          mkdir -p build/metal_check
+          for f in CameraPro/Shaders/*.metal; do
+            base=$(basename "$f" .metal)
+            echo "Compiling $f..."
+            xcrun -sdk iphoneos metal -c "$f" -o "build/metal_check/${base}.air"
+          done
+          xcrun -sdk iphoneos metallib build/metal_check/*.air -o build/metal_check/default.metallib
+          ls -lh build/metal_check/default.metallib
+
+      - name: Run automated XCTest suite on iOS Simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available -j | jq -r '.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | contains("iPhone")) | .udid' | head -n1)
+          if [ -z "$SIM_ID" ]; then
+            echo "No iPhone simulator found; listing available devices:"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "Using Simulator UDID: $SIM_ID"
+          xcrun simctl boot "$SIM_ID" || true
+          xcodebuild test \
+            -project CameraPro.xcodeproj \
+            -scheme CameraPro \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            | tee build/xctest.log
+
+      - name: Build Release iOS Arm64 App (unsigned for SideStore)
+        run: |
+          xcodebuild \
+            -project CameraPro.xcodeproj \
+            -scheme CameraPro \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Verify app bundle, Metallib, LUTPack and package CameraPro.ipa
+        run: |
+          APP_PATH=$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name "CameraPro.app" -type d | head -n1)
+          if [ -z "$APP_PATH" ]; then
+            echo "CameraPro.app not found!"
+            exit 1
+          fi
+          echo "Found app: $APP_PATH"
+          ls -la "$APP_PATH"
+          test -f "$APP_PATH/CameraPro"
+          find "$APP_PATH" -name "*.metallib" | grep -q .
+          find "$APP_PATH" -name "CameraProLUTs.lutpack" | grep -q .
+
+          codesign --force --deep --sign - "$APP_PATH"
+
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -qry CameraPro.ipa Payload)
+          (zip -qry build/CameraPro-xcodeproj.zip CameraPro.xcodeproj)
+
+          IPA_SIZE=$(stat -f%z build/CameraPro.ipa)
+          SHA256=$(shasum -a 256 build/CameraPro.ipa | awk '{print $1}')
+          DATE_ISO=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          cat > build/sidestore-source.json <<EOF
+          {
+            "name": "Câmera Pro — Repositório Oficial",
+            "identifier": "com.camerapro.sidestore.source",
+            "subtitle": "Câmera Profissional Nativa, Log Universal, 1124+ LUTs e Editor Não Destrutivo (GPL-3.0-or-later)",
+            "apps": [
+              {
+                "name": "Câmera Pro",
+                "bundleIdentifier": "com.camerapro.ios",
+                "developerName": "Gssgabi / Comunidade Open Source",
+                "subtitle": "Blackmagic + Rabbit Cam + LogLab + Offcut + Lightroom + Chromasmith + VideoEditorKit",
+                "localizedDescription": "Aplicativo nativo gratuito, offline, sem anúncios ou marcas-d'água, com pipeline Metal 16/32-bit float, Log universal, 1124+ LUTs, 533+ efeitos/shaders, Auto Mode Universal, Auto Stabilize, RNNoise e Editor Studio.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "date": "$DATE_ISO",
+                    "size": $IPA_SIZE,
+                    "downloadURL": "https://github.com/Gssgabi/CameraPro/releases/download/v1.0.0/CameraPro.ipa",
+                    "minOSVersion": "17.0"
+                  }
+                ],
+                "appPermissions": {
+                  "entitlements": [],
+                  "privacy": {
+                    "NSCameraUsageDescription": "Captura profissional de fotos e vídeos.",
+                    "NSMicrophoneUsageDescription": "Captura de áudio 32-bit float, RNNoise e teleprompter.",
+                    "NSPhotoLibraryUsageDescription": "Importação e edição não destrutiva de mídias.",
+                    "NSMotionUsageDescription": "Estabilização giroscópica e horizonte."
+                  }
+                }
+              }
+            ]
+          }
+          EOF
+          ls -lh build/CameraPro.ipa
+
+      - name: Upload IPA, XcodeProj, and Test Log Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CameraPro-IPA
+          path: |
+            build/CameraPro.ipa
+            build/sidestore-source.json
+            build/xctest.log
+          retention-days: 30
+
+      - name: Upload Generated Xcode Project
+        uses: actions/upload-artifact@v4
+        with:
+          name: CameraPro-XcodeProj
+          path: build/CameraPro-xcodeproj.zip
+          retention-days: 30
+
+      - name: Attach IPA to GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/CameraPro.ipa
+            build/sidestore-source.json

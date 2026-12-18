@@ -1,0 +1,118 @@
+name: CameraPro
+options:
+  bundleIdPrefix: com.camerapro
+  deploymentTarget:
+    iOS: "17.0"
+  defaultConfig: Release
+
+packages:
+  CameraProCore:
+    path: Packages/CameraProCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_IDENTITY: ""
+
+targets:
+  CameraPro:
+    type: application
+    platform: iOS
+    sources:
+      - path: CameraPro/App
+      - path: CameraPro/Views
+      - path: CameraPro/Shaders
+      - path: CameraPro/Assets.xcassets
+      - path: CameraPro/Resources
+        buildPhase: resources
+        type: folder
+    info:
+      path: CameraPro/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.camerapro.ios
+        PRODUCT_NAME: CameraPro
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: CameraProCore
+        product: CPRNNoiseC
+      - package: CameraProCore
+        product: CPCoreModels
+      - package: CameraProCore
+        product: CPColorManagement
+      - package: CameraProCore
+        product: CPLUTEngine
+      - package: CameraProCore
+        product: CPMetalPipeline
+      - package: CameraProCore
+        product: CPMaskEngine
+      - package: CameraProCore
+        product: CPAutoMode
+      - package: CameraProCore
+        product: CPStabilizeAndRestore
+      - package: CameraProCore
+        product: CPAudioAndAI
+      - package: CameraProCore
+        product: CPCameraCapture
+      - package: CameraProCore
+        product: CPEditor
+      - package: CameraProCore
+        product: CPStreamingAndRemote
+      - package: CameraProCore
+        product: CPDesignSystem
+
+  CameraProTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CameraProTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.camerapro.ios.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CameraPro.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CameraPro"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: CameraPro
+      - package: CameraProCore
+        product: CPCoreModels
+      - package: CameraProCore
+        product: CPColorManagement
+      - package: CameraProCore
+        product: CPLUTEngine
+      - package: CameraProCore
+        product: CPMetalPipeline
+      - package: CameraProCore
+        product: CPMaskEngine
+      - package: CameraProCore
+        product: CPAutoMode
+      - package: CameraProCore
+        product: CPStabilizeAndRestore
+      - package: CameraProCore
+        product: CPAudioAndAI
+      - package: CameraProCore
+        product: CPCameraCapture
+      - package: CameraProCore
+        product: CPEditor
+      - package: CameraProCore
+        product: CPStreamingAndRemote
+
+schemes:
+  CameraPro:
+    build:
+      targets:
+        CameraPro: all
+        CameraProTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CameraProTests
+    archive:
+      config: Release

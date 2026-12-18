@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>pt_BR</string>
+	<key>CFBundleDisplayName</key>
+	<string>Câmera Pro</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Black</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>O Câmera Pro precisa acessar a câmera para captura profissional de fotos, vídeo Log/HDR, foco manual e monitoramento em tempo real.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>O Câmera Pro precisa acessar o microfone para gravação de áudio 32-bit float/WAV, redução de ruído RNNoise, teleprompter por voz e legendas offline.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O Câmera Pro acessa sua fototeca para importar fotos e vídeos para edição não destrutiva e processamento em lote.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>O Câmera Pro salva suas fotos e vídeos capturados ou exportados na fototeca preservando os arquivos originais.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>O Câmera Pro utiliza o giroscópio e acelerômetro para Auto Stabilize, Horizon Lock e compensação de Rolling Shutter.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>O Câmera Pro usa reconhecimento de fala offline no dispositivo para acompanhar o teleprompter com sua voz e gerar legendas.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>O Câmera Pro utiliza a rede local Wi-Fi para controle remoto pelo navegador do PC ou por outro iPhone e monitoramento sem fio.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>O Câmera Pro conecta-se a disparadores Bluetooth, gimbals e microfones sem fio.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>O Câmera Pro utiliza sua localização aproximada offline para calcular a trajetória do Sol e horários de Golden Hour.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_camerapro._tcp</string>
+		<string>_camerapro._udp</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+</dict>
+</plist>

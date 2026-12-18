@@ -1,0 +1,21 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+This project ("Câmera Pro") is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+The complete GPL-3.0 license text is available at:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Individual third-party components, LUT collections, presets, shaders, and
+libraries retain their respective original licenses (MIT, Apache-2.0,
+BSD-3-Clause, CC-BY-4.0, CC-BY-SA-4.0, MPL-2.0, LGPL-3.0, Zlib, Unlicense)
+as documented in LICENSES.md, CREDITS.md, and
+Docs/INVENTARIO_REPOSITORIOS_E_RECURSOS.md.

@@ -1,0 +1,6 @@
+#ifndef RNNOISE_CONFIG_H
+#define RNNOISE_CONFIG_H
+#define RNNOISE_BUILD 1
+#define CPU_INFO_BY_C 1
+#define USE_WEIGHTS_FILE 1
+#endif
