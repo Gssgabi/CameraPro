@@ -6,14 +6,19 @@ on:
     tags: ['v*']
   pull_request:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner label (e.g. macos-15, macos-26-intel)"
+        required: false
+        default: "macos-15"
 
 permissions:
   contents: write
 
 jobs:
   build-test-ipa:
-    runs-on: macos-latest
+    runs-on: ${{ github.event.inputs.runner || 'macos-15' }}
     timeout-minutes: 45
 
     steps:
