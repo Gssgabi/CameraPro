@@ -20,6 +20,8 @@ public struct CPLiveStreamTelemetry: Equatable, Sendable {
     public var reconnectAttempts: Int = 0
     public var statusMessage: String = "Desconectado"
     public var activeLUTEnabled: Bool = true
+
+    public init() {}
 }
 
 /// Motor de Transmissão Ao Vivo RTMP / SRT (Seção 31) inspirado no `HaishinKit.swift` (BSD-3-Clause):

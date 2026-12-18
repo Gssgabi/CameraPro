@@ -231,16 +231,20 @@ final class CameraProComprehensiveTests: XCTestCase {
     func testRNNoiseCAudioDenoiserAndSafetyTrack() {
         var noisy = [Float](repeating: 0, count: 960)
         for i in 0..<960 {
-            noisy[i] = 0.35 * sinf(Float(i) * 0.05) + 0.08 * sinf(Float(i) * 0.73)
+            noisy[i] = 0.08 * sinf(Float(i) * 0.05) + 0.04 * sinf(Float(i) * 0.73)
         }
-        var settings = CPAudioDSPSettings()
-        settings.rnnoiseStrength = 1.0
-        settings.enableSafetyTrackMinus12DB = true
-        let res = ProAudioEngine.shared.processFloat32Buffer(left: noisy, right: noisy, settings: settings)
-        XCTAssertEqual(res.mainLeft.count, 960)
-        XCTAssertTrue(res.mainLeft.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
-        // Pista de segurança -12 dB deve ser ~0.251x da entrada
-        XCTAssertLessThan(res.meters.safetyTrackPeakDB, res.meters.peakLeftDB)
+        var cleanSettings = CPAudioDSPSettings()
+        cleanSettings.rnnoiseStrength = 0.0
+        cleanSettings.enableSafetyTrackMinus12DB = true
+        let resRaw = ProAudioEngine.shared.processFloat32Buffer(left: noisy, right: noisy, settings: cleanSettings)
+        XCTAssertEqual(resRaw.meters.safetyTrackPeakDB, resRaw.meters.peakLeftDB - 12.0, accuracy: 0.25)
+
+        var denoisedSettings = cleanSettings
+        denoisedSettings.rnnoiseStrength = 1.0
+        let resDenoised = ProAudioEngine.shared.processFloat32Buffer(left: noisy, right: noisy, settings: denoisedSettings)
+        XCTAssertEqual(resDenoised.mainLeft.count, 960)
+        XCTAssertTrue(resDenoised.mainLeft.allSatisfy { $0.isFinite && abs($0) <= 1.0 })
+        XCTAssertLessThan(resDenoised.meters.peakLeftDB, resRaw.meters.peakLeftDB)
     }
 
     func testSidecarNonDestructiveFCPXMLOTIOAndAutoEdit() throws {
