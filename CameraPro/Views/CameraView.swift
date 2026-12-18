@@ -5,6 +5,7 @@ import CPColorManagement
 import CPLUTEngine
 import CPMetalPipeline
 import CPCameraCapture
+import CPAudioAndAI
 import CPDesignSystem
 
 struct CameraView: View {

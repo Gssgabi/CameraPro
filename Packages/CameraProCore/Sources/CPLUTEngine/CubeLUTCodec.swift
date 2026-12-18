@@ -137,7 +137,8 @@ public enum CubeLUTCodec {
         library: CPLUTLibrary = .shared
     ) -> String {
         let loadedTables: [(dim: Int, data: [Float], intensity: Float)] = lutStack.compactMap { att in
-            guard let (d, tbl) = library.loadFloat32RGBTable(for: att.lutID) else { return nil }
+            guard let loaded = library.loadFloat32RGBTable(for: att.lutID) else { return nil }
+            let (d, tbl) = (loaded.dimension, loaded.rgbFloat32)
             return (d, tbl, att.intensity)
         }
         return exportCube(title: title, dimension: dimension) { input in

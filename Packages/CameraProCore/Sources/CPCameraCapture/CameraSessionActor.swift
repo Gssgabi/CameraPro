@@ -510,14 +510,14 @@ public final class CameraSessionController: NSObject, @unchecked Sendable {
         ]
 
         let bitRate = Int(settings.bitrateMbps * 1_000_000)
-        let videoSettings: [String: Any] = [
+        var videoSettings: [String: Any] = [
             AVVideoCodecKey: settings.codec.avCodecType,
             AVVideoWidthKey: settings.videoWidth,
             AVVideoHeightKey: settings.videoHeight,
-            AVVideoCompressionPropertiesKey: [
-                AVVideoAverageBitRateKey: bitRate
-            ]
         ]
+        if settings.codec == .hevc10Bit || settings.codec == .hevc8Bit || settings.codec == .h264 {
+            videoSettings[AVVideoCompressionPropertiesKey] = [AVVideoAverageBitRateKey: bitRate]
+        }
 
         if settings.recordingOutputMode == .cleanOriginalOnly || settings.recordingOutputMode == .simultaneousOriginalAndProcessed {
             let origURL = outDir.appendingPathComponent("\(baseName)_orig.mov")

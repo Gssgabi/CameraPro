@@ -6,6 +6,7 @@ import CPMetalPipeline
 import CPMaskEngine
 import CPStabilizeAndRestore
 import CPEditor
+import CPCameraCapture
 import CPDesignSystem
 
 /// Editor Profissional de Fotos e Vídeos inspirado visualmente no `VideoEditorKit` (didisouzacosta) (Seções 3 e 27).

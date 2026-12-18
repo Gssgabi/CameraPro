@@ -22,7 +22,6 @@ kernel void cpFSREASUKernel(
     float3 w = inTex.sample(s, uv + float2(-px.x, 0)).rgb;
     float3 e = inTex.sample(s, uv + float2(px.x, 0)).rgb;
 
-    float lC = dot(c, float3(0.299f, 0.587f, 0.114f));
     float lN = dot(n, float3(0.299f, 0.587f, 0.114f));
     float lS = dot(st, float3(0.299f, 0.587f, 0.114f));
     float lW = dot(w, float3(0.299f, 0.587f, 0.114f));

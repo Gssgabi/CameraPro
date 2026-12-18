@@ -55,10 +55,11 @@ final class CameraProComprehensiveTests: XCTestCase {
 
         // Verifica que TODAS as LUTs decodificam valores Float16 finitos válidos
         for entry in all {
-            guard let (dim, table) = lib.loadFloat32RGBTable(for: entry.id) else {
+            guard let loaded = lib.loadFloat32RGBTable(for: entry.id) else {
                 XCTFail("Falha ao carregar dados binários para LUT \(entry.id)")
                 return
             }
+            let (dim, table) = (loaded.dimension, loaded.rgbFloat32)
             XCTAssertEqual(dim, entry.dimension)
             XCTAssertEqual(table.count, dim * dim * dim * 3)
             XCTAssertTrue(table[0].isFinite && table[table.count - 1].isFinite)

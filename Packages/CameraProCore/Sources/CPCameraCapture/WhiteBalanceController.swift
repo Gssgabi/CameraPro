@@ -46,7 +46,7 @@ public enum CPLightingPreset: String, Codable, CaseIterable, Identifiable, Senda
 public struct CPWhiteBalanceReading: Equatable, Sendable {
     public let kelvin: Float
     public let tint: Float
-    public let gains: AVCaptureDevice.WhiteBalanceGains
+    public let gainsRGB: SIMD3<Float>
     public let cameraMatchMatrix: simd_float3x3
     public let blackLevelPedestal: SIMD3<Float>
 }

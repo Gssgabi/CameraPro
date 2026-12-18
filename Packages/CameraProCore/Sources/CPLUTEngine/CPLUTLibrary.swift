@@ -289,11 +289,12 @@ public final class CPLUTLibrary: @unchecked Sendable {
         lock.lock()
         if let custom = customTablesFloat32[lutID] {
             lock.unlock()
-            return custom
+            return (custom.dim, custom.data)
         }
         lock.unlock()
 
-        guard let (dim, rgba16) = loadRGBAFloat16Data(for: lutID) else { return nil }
+        guard let loaded = loadRGBAFloat16Data(for: lutID) else { return nil }
+        let (dim, rgba16) = (loaded.dimension, loaded.rgbaFloat16)
         let count = dim * dim * dim
         var out = [Float](repeating: 0, count: count * 3)
         for i in 0..<count {
@@ -315,7 +316,8 @@ public final class CPLUTLibrary: @unchecked Sendable {
         }
         lock.unlock()
 
-        guard let (dim, rgba16) = loadRGBAFloat16Data(for: lutID) else { return nil }
+        guard let loaded = loadRGBAFloat16Data(for: lutID) else { return nil }
+        let (dim, rgba16) = (loaded.dimension, loaded.rgbaFloat16)
         let desc = MTLTextureDescriptor()
         desc.textureType = .type3D
         desc.pixelFormat = .rgba16Float
