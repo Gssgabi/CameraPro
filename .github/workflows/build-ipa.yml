@@ -67,8 +67,10 @@ jobs:
             -project CameraPro.xcodeproj \
             -scheme CameraPro \
             -destination "platform=iOS Simulator,id=$SIM_ID" \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="-" \
             CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=YES \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
             | tee build/xctest.log
 
       - name: Build Release iOS Arm64 App (unsigned for SideStore)
@@ -97,6 +99,8 @@ jobs:
           echo "Found app: $APP_PATH"
           ls -la "$APP_PATH"
           test -f "$APP_PATH/CameraPro"
+          ! test -d "$APP_PATH/Resources"
+          plutil -p "$APP_PATH/Info.plist" | grep -q "com.camerapro.ios"
           find "$APP_PATH" -name "*.metallib" | grep -q .
           find "$APP_PATH" -name "CameraProLUTs.lutpack" | grep -q .
 

@@ -77,7 +77,7 @@ let package = Package(
             dependencies: ["CPRNNoiseC", "CPCoreModels"],
             path: "Sources/CPAudioAndAI",
             resources: [
-                .copy("Resources")
+                .copy("Resources/rnnoise_weights.bin")
             ]
         ),
         .target(

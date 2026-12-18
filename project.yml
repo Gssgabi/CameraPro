@@ -15,9 +15,11 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: "NO"
-    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: "-"
     CODE_SIGNING_REQUIRED: "NO"
-    CODE_SIGNING_IDENTITY: ""
+    AD_HOC_CODE_SIGNING_ALLOWED: "YES"
 
 targets:
   CameraPro:
@@ -28,7 +30,10 @@ targets:
       - path: CameraPro/Views
       - path: CameraPro/Shaders
       - path: CameraPro/Assets.xcassets
-      - path: CameraPro/Resources
+      - path: CameraPro/Resources/LUTPack
+        buildPhase: resources
+        type: folder
+      - path: CameraPro/Resources/Catalogs
         buildPhase: resources
         type: folder
     info:
@@ -74,6 +79,7 @@ targets:
       - path: CameraProTests
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: "YES"
         PRODUCT_BUNDLE_IDENTIFIER: com.camerapro.ios.tests
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CameraPro.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CameraPro"
         BUNDLE_LOADER: "$(TEST_HOST)"
